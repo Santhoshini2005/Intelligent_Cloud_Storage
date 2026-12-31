@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Intelligent_Cloud_Storage - Storage Tiers</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+<body>
+
+<div class="navbar">
+<b>☁ Intelligent_Cloud_Storage</b>
+<div>
+<a href="/dashboard">Dashboard</a>
+<a href="/upload">Upload</a>
+<a href="/files">My Files</a>
+<a href="/storage">Storage</a>
+<a href="/comparison">Comparison</a>
+<a href="/prediction">Prediction</a>
+<a href="/reports">Reports</a>
+<a href="/logout">Logout</a>
+</div>
+</div>
+
+<div class="container"style="margin-top:12vh">
+
+        <h1>💾 Storage Tiers</h1>
+
+        <br>
+
+        <!-- Tier Cards -->
+        <div class="grid">
+
+            <div class="card">
+                <h2 class="hot">🔥 Hot Tier</h2>
+                <h1 class="hot">{{ hot }}</h1>
+                <p>{{ hot_size }} MB</p>
+            </div>
+
+            <div class="card">
+                <h2 class="warm">🌡️ Warm Tier</h2>
+                <h1 class="warm">{{ warm }}</h1>
+                <p>{{ warm_size }} MB</p>
+            </div>
+
+            <div class="card">
+                <h2 class="cold">❄️ Cold Tier</h2>
+                <h1 class="cold">{{ cold }}</h1>
+                <p>{{ cold_size }} MB</p>
+            </div>
+
+        </div>
+
+        <!-- Tier Chart -->
+        <div class="card">
+
+            <h2>📊 Tier Distribution</h2>
+
+            <canvas id="tierChart"></canvas>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="/static/js/script.js"></script>
+
+    <script>
+        drawTierChart("{{ hot }}", "{{ warm }}", "{{ cold }}");
+    </script>
+
+</body>
+
+</html>

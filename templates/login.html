@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Intelligent_Cloud_storage</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<style>
+body{text-align:center;display:flex;flex-direction:column;min-height:100vh}
+.center{margin:auto auto 0}
+.small{max-width:600px;width:100%;margin:0 auto auto}
+form{margin:0 auto auto}
+#loginForm{display:none}
+</style>
+</head>
+<body>
+
+<div class="center">
+<h1>☁️ Intelligent_Cloud_storage</h1>
+<p>Hot • Warm • Cold Tiering System</p>
+</div>
+
+<div class="grid small" id="boxes">
+<a href="/login?role=user" class="box">
+<h1>👤</h1><h2>User</h2><p>Upload & Manage Files</p>
+</a>
+<a href="/login?role=admin" class="box">
+<h1>🛡️</h1><h2>Admin</h2><p>View All Users & Files</p>
+</a>
+</div>
+
+<form id="loginForm" method="POST" action="/login">
+<h2 id="formTitle">User Login</h2>
+<input type="hidden" name="role" id="role">
+<input type="text" name="username" placeholder="Username" required>
+<input type="password" name="password" placeholder="Password" required>
+<button style="width:100%">Login</button>
+<p><span id="regText">New user?</span> <a id="regLink" href="/register">Register</a></p>
+<p><a href="/login">← Back</a></p>
+</form>
+
+{% for message in get_flashed_messages() %}
+<p class="error">{{ message }}</p>
+{% endfor %}
+
+<script>
+let role=new URLSearchParams(location.search).get("role");
+if(role){
+boxes.style.display="none";
+loginForm.style.display="block";
+document.getElementById("role").value=role;
+formTitle.innerText=role=="admin"?"🛡️ Admin Login":"👤 User Login";
+if(role=="admin"){regText.innerText="New admin?";regLink.href="/admin_register";}
+}
+</script>
+
+</body>
+</html>

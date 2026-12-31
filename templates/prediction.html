@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Intelligent_Cloud_Storage - Prediction</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+<body>
+
+    <!-- Top Menu Bar -->
+    <div class="navbar">
+
+        <h2>☁️ Intelligent_Cloud_Storage</h2>
+
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/upload">Upload</a>
+            <a href="/files">My Files</a>
+            <a href="/storage">Storage</a>
+            <a href="/comparison">Comparison</a>
+            <a href="/cost">Cost</a>
+            <a href="/prediction">Prediction</a>
+            <a href="/reports">Reports</a>
+            <a href="/logout">Logout</a>
+        </div>
+
+    </div>
+
+    <div class="container" style="margin-top:12vh">
+
+        <h1>🔮 Storage Prediction</h1>
+
+        <br>
+
+        <!-- Prediction Cards -->
+        <div class="grid">
+
+            <div class="card">
+                <p>Current Storage</p>
+                <h1>{{ current_size }} MB</h1>
+            </div>
+
+            <div class="card">
+                <p>After 6 Months</p>
+                <h1 class="warm">{{ predicted_6 }} MB</h1>
+            </div>
+
+            <div class="card">
+                <p>After 12 Months</p>
+                <h1 class="hot">{{ predicted_12 }} MB</h1>
+            </div>
+
+        </div>
+
+        <!-- Prediction Information -->
+        <div class="card">
+
+            <h2>ℹ️ Prediction Details</h2>
+
+            <br>
+
+            <p>Total Files: {{ total_files }}</p>
+
+            <br>
+
+            <p>Average File Size: {{ avg_size }} MB</p>
+
+            <br>
+
+            <p>Monthly Growth: {{ growth }} MB / Month</p>
+
+            <br>
+
+            <p>12 Months Cost (Localhost): ₹0</p>
+
+            <br>
+
+            <p>12 Months Cost (AWS): ₹{{ aws_year }}</p>
+
+            <br>
+
+            <p>12 Months Cost (Google Cloud): ₹{{ (gcp_cost|float * 12)|round(4) }}</p>
+
+        </div>
+
+        <!-- Line Chart -->
+        <div class="card">
+
+            <h2>📈 Future Cost - Line Chart</h2>
+
+            <canvas id="lineChart"></canvas>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="/static/js/script.js"></script>
+
+    <script>
+        drawLineChart("{{ aws_cost }}", "{{ gcp_cost }}");
+    </script>
+
+</body>
+
+</html>

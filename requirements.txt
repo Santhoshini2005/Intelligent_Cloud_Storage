@@ -1,0 +1,10 @@
+Flask
+Werkzeug
+pandas
+numpy
+scikit-learn
+tensorflow
+joblib
+boto3
+mysql-connector-python
+gunicorn==23.0.0

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Intelligent_Cloud_Storage - Reports</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <h2>☁️ Intelligent_Cloud_Storage</h2>
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/upload">Upload</a>
+            <a href="/files">My Files</a>
+            <a href="/storage">Storage</a>
+            <a href="/comparison">Comparison</a>
+            <a href="/cost">Cost</a>
+            <a href="/prediction">Prediction</a>
+            <a href="/reports">Reports</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+    <div class="container"style="margin-top:12vh">
+        <h1>📊 Reports</h1>
+        <br>
+        <div class="grid">
+            <div class="card"><p>Total Files</p><h1>{{ total_files }}</h1></div>
+            <div class="card"><p>Total Storage</p><h1>{{ total_size }} MB</h1></div>
+            <div class="card"><p>Total Cost / Month</p><h1>₹{{ total_cost }}</h1></div>
+            <div class="card"><p>Hot / Warm / Cold</p><h1>{{ hot }} / {{ warm }} / {{ cold }}</h1></div>
+        </div>
+        <div class="card">
+            <h2>🧠 DNN Tier Prediction</h2>
+            <br>
+            <table>
+                <tr>
+                    <th>File Name</th><th>Size (MB)</th><th>Current Tier</th>
+                    <th>DNN Predicted Tier</th><th>Confidence</th><th>Upload Date</th>
+                </tr>
+                {% for file in files %}
+                <tr>
+                    <td>{{ file.original_name }}</td>
+                    <td>{{ file.size_mb }}</td>
+                    <td><span class="badge {{ file.tier }}">{{ file.tier }}</span></td>
+                    <td><span class="badge {{ file.predicted_tier }}">{{ file.predicted_tier }}</span></td>
+                    <td>{{ file.confidence }}%</td>
+                    <td>{{ file.upload_date }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+            <br>
+            <a href="/reports/download" class="btn green">Download Report (CSV)</a>
+        </div>
+    </div>
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

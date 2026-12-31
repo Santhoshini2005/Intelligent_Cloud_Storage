@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Intelligent_Cloud_Storage - My Files</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+<style>
+    .container{margin: 20px auto !important;padding-top:0}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+<b>☁ Intelligent_Cloud_Storage</b>
+<div>
+<a href="/dashboard">Dashboard</a>
+<a href="/upload">Upload</a>
+<a href="/files">My Files</a>
+<a href="/storage">Storage</a>
+<a href="/comparison">Comparison</a>
+<a href="/prediction">Prediction</a>
+<a href="/reports">Reports</a>
+<a href="/logout">Logout</a>
+</div>
+</div>
+
+<div class="container"style="margin-top:12vh">
+
+        <h1>📁 My Files</h1>
+
+        <br>
+
+        <!-- Search Box -->
+        <input type="text" id="search" placeholder="🔍 Search file..." onkeyup="searchFile()">
+
+        <!-- Files Table -->
+        <table id="fileTable">
+
+            <tr>
+                <th>File Name</th>
+                <th>Size (MB)</th>
+                <th>Tier</th>
+                <th>Upload Date</th>
+                <th>Access Count</th>
+                <th>Action</th>
+            </tr>
+
+            {% for file in files %}
+
+            <tr>
+
+                <td>{{ file[2] }}</td>
+
+                <td>{{ file[3] }}</td>
+
+                <td>
+                    <span class="badge {{ file[4] }}">
+                        {{ file[4] }}
+                    </span>
+                </td>
+
+                <td>{{ file[5] }}</td>
+
+                <td>{{ file[7] or 0 }}</td>
+
+                <td>
+                    <div style="display:flex; gap:8px;">
+                    <a href="/view/{{ file[0] }}" target="_blank" class="btn">View</a>
+                    <a href="/download/{{ file[0] }}" class="btn green">
+                        Download
+                    </a>
+
+                    <a href="/delete/{{ file[0] }}" class="btn red" onclick="return confirmDelete()">
+                        Delete
+                    </a>
+                    </div>
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        <!-- No File Message -->
+        {% if not files %}
+
+            <div class="card">
+
+                <h3>No files uploaded yet</h3>
+
+                <br>
+
+                <a href="/upload" class="btn">
+                    Upload First File
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <script src="/static/js/script.js"></script>
+
+</body>
+
+</html>

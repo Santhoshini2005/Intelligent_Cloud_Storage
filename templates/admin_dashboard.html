@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="dashboard">
+    <h1>Admin Dashboard</h1>
+    <p>Welcome, {{ username }}</p>
+
+    <div class="dashboard-cards">
+        <a href="#users" style="text-decoration:none;color:inherit;">
+        <div class="card"><h2>Total Users</h2><h3>{{ total_users }}</h3></div>
+        </a>
+        <div class="card"><h2>Total Files</h2><h3>{{ total_files }}</h3></div>
+        <div class="card"><h2>Total Cost</h2><h3>₹{{ total_cost }}</h3></div>
+        <div class="card"><h2>Hot / Warm / Cold</h2><h3>{{ hot }} / {{ warm }} / {{ cold }}</h3></div>
+    </div>
+
+        <a href="/admin_dashboard"></a>
+        <a href="/reports/"></a>
+        <a href="/logout"></a>
+    </div>
+    <button onclick="showPanel('files')">All Files</button>
+    <button onclick="showPanel('users')">All Users</button>
+
+
+    <div class="panel hidden" id="files">
+        <h2>All Files</h2>
+        <table>
+            <tr><th>Username</th><th>Filename</th><th>Tier</th></tr>
+            {% for file in files %}
+            <tr>
+                <td>{{ file.username }}</td>
+                <td>{{ file.original_name }}</td>
+                <td>{{ file.tier }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        </div>
+        <div class="panel hidden" id="users">
+        <h2>All Users</h2>
+        <table>
+            <tr><th>ID</th><th>Username</th><th>Email</th></tr>
+            {% for user in users %}
+            <tr><td>{{ user['id'] }}</td><td>{{ user['username'] }}</td><td>{{user['email'] }}</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+    </div>
+</div>
+
+{% endblock %}
